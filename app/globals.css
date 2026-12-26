@@ -5,9 +5,76 @@
   --font-display: var(--font-lalezar);
   --font-sans: var(--font-inter);
   --font-roboto: var(--font-roboto-family);
+
+  /* These change with dark and light mode. Use them as bg-card, text-ink... */
+  --color-page-from: var(--page-from);
+  --color-page-to: var(--page-to);
+  --color-sidebar: var(--sidebar);
+  --color-card: var(--card);
+  --color-card-line: var(--card-line);
+  --color-line: var(--line);
+  --color-control: var(--control);
+  --color-control-hover: var(--control-hover);
+  --color-bar: var(--bar);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-ink-muted: var(--ink-muted);
+  --color-accent: var(--accent);
+  --color-ready: var(--ready);
+  --color-ready-ink: var(--ready-ink);
+  --color-plate-ready: var(--plate-ready);
+}
+
+:root,
+[data-theme="dark"] {
+  --page-from: #000;
+  --page-to: #303030;
+  --sidebar: rgb(0 0 0 / 75%);
+  --card: rgb(255 255 255 / 3%);
+  --card-line: #52525c;
+  --line: rgb(255 255 255 / 10%);
+  --control: rgb(255 255 255 / 6%);
+  --control-hover: rgb(255 255 255 / 12%);
+  --bar: #65676c;
+  --ink: #fff;
+  --ink-soft: #d4d4d8;
+  --ink-muted: #a1a1aa;
+  --accent: #ffd700;
+  --ready: #0d542b;
+  --ready-ink: #dcfce7;
+  --plate-ready: #05df72;
+}
+
+/* Form controls and scrollbars. Not on :root, so login and sign up keep theirs. */
+[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+  --page-from: #f3f3f3;
+  --page-to: #a8a8a8;
+  --sidebar: #0a0a0a;
+  --card: #f7f8f9;
+  --card-line: #d4d4d8;
+  --line: rgb(0 0 0 / 10%);
+  --control: #fff;
+  --control-hover: #e2e3e7;
+  --bar: #8b8d94;
+  --ink: #18181b;
+  --ink-soft: #3f3f46;
+  --ink-muted: #4b4b54;
+  --accent: #6f5500;
+  --ready: #dcfce7;
+  --ready-ink: #0d542b;
+  --plate-ready: #166534;
 }
 
 body {
   background: #000;
   color: #fff;
+}
+
+body:has([data-theme="light"]) {
+  background: #f3f3f3;
 }

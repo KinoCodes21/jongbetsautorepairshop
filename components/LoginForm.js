@@ -1,6 +1,8 @@
 "use client";
 
 import Link from "next/link";
+import { useActionState } from "react";
+import { login } from "@/lib/authActions";
 
 const focusRing =
   "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand";
@@ -9,19 +11,23 @@ const cardSize =
   "min-h-[41rem] max-w-[480px] lg:h-[clamp(33rem,78svh,45rem)] lg:min-h-0 lg:w-[clamp(24rem,25vw,30rem)]";
 
 export default function LoginForm() {
-  function handleSubmit(event) {
-    event.preventDefault();
-    // TODO: connect to the login API.
-  }
+  const [state, formAction, isPending] = useActionState(login, null);
 
   return (
     <form
-      onSubmit={handleSubmit}
+      action={formAction}
       className={`${cardSize} mx-auto flex w-full flex-col justify-between gap-1 rounded-[20px] border-[3px] border-brand bg-black/30 px-6 py-[clamp(1.125rem,3svh,2rem)] sm:px-10`}
     >
       <div className="text-center font-bold">
         <h2 className="text-[clamp(1.75rem,4svh,2.5rem)] leading-tight">Welcome</h2>
-        <p className="text-lg leading-tight text-brand">Login your account</p>
+        {/* The error takes this line's place so the card keeps its size. */}
+        {state?.error && !isPending ? (
+          <p role="alert" className="text-lg leading-tight text-red-400">
+            {state.error}
+          </p>
+        ) : (
+          <p className="text-lg leading-tight text-brand">Login your account</p>
+        )}
       </div>
 
       <Field
@@ -29,6 +35,7 @@ export default function LoginForm() {
         label="Email"
         type="email"
         autoComplete="email"
+        defaultValue={state?.email}
       />
       <div>
         <Field
@@ -64,9 +71,10 @@ export default function LoginForm() {
 
         <button
           type="submit"
-          className={`h-10 cursor-pointer rounded-md bg-brand text-lg font-semibold text-black transition-colors hover:bg-yellow-300 active:bg-yellow-500 ${focusRing}`}
+          disabled={isPending}
+          className={`h-10 cursor-pointer disabled:cursor-wait disabled:opacity-60 rounded-md bg-brand text-lg font-semibold text-black transition-colors hover:bg-yellow-300 active:bg-yellow-500 ${focusRing}`}
         >
-          Log in
+          {isPending ? "Logging in…" : "Log in"}
         </button>
       </div>
 
