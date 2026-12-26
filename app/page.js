@@ -1,69 +1,41 @@
 import Image from "next/image";
+import LoginBackground from "@/components/LoginBackground";
+import LoginForm from "@/components/LoginForm";
 
-export default function Home() {
+export default function LoginPage() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.js
-            </code>{" "}
-            file.
+    <main className="relative isolate flex min-h-svh flex-col overflow-hidden bg-linear-67 from-black from-40% to-zinc-900">
+      <LoginBackground />
+
+      <Image
+        src="/logo.svg"
+        alt="Jongbet's Auto Repair Shop"
+        width={396}
+        height={108}
+        priority
+        className="mx-auto mt-6 h-auto w-56 sm:w-64 lg:absolute lg:left-[5.4%] lg:top-2 lg:mx-0 lg:mt-0 lg:w-[20.6vw] lg:max-w-[440px]"
+      />
+
+      <div className="mx-auto grid w-full max-w-[1920px] flex-1 items-center gap-8 px-5 py-8 lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-12 lg:pb-[clamp(1.5rem,14svh-4rem,5.5rem)] lg:pt-[clamp(2rem,4svh,2.75rem)] lg:pl-[6.8%] lg:pr-[11.4%]">
+        <section className="text-center font-display lg:self-start lg:pt-[clamp(7rem,17.5svh,12rem)] lg:text-left">
+          <h1 className="leading-none">
+            <span className="block text-2xl lg:text-[clamp(1.75rem,2.5vw,3rem)]">
+              Welcome to
+            </span>
+            <span className="block text-[clamp(3.5rem,17vw,6rem)] leading-[0.85] lg:text-[clamp(4.5rem,8.33vw,10rem)] lg:leading-[0.7]">
+              JONGBET’S
+            </span>
+            <span className="block whitespace-nowrap text-[clamp(2rem,9.5vw,3.5rem)] text-brand lg:text-[clamp(2.5rem,5.6vw-0.75rem,6rem)]">
+              AUTO REPAIR SHOP
+            </span>
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+          <p className="mt-1 text-lg leading-tight lg:mt-0 lg:text-[clamp(1.125rem,1.63vw,2rem)]">
+            Drive with confidence. We keep you moving
           </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+        </section>
+
+        <LoginForm />
+      </div>
+    </main>
   );
 }
