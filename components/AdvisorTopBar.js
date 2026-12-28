@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 const focusRing =
   "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
 
@@ -29,13 +31,12 @@ export default function AdvisorTopBar({ title, user, search, onSearch }) {
         />
       </label>
 
-      {/* TODO: start a new job card or booking. */}
-      <button
-        type="button"
-        className={`h-10.5 cursor-pointer rounded-full bg-brand px-4 text-sm font-semibold text-black transition-colors hover:bg-yellow-300 active:bg-yellow-500 sm:px-6 ${focusRing}`}
+      <Link
+        href="/service-advisor/job-cards/new"
+        className={`flex h-10.5 items-center rounded-full bg-brand px-4 text-sm font-semibold text-black transition-colors hover:bg-yellow-300 active:bg-yellow-500 sm:px-6 ${focusRing}`}
       >
         + New
-      </button>
+      </Link>
 
       {/* TODO: open the notifications. */}
       <button

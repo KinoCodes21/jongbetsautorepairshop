@@ -144,7 +144,11 @@ function CustomerDetails({ ref, customer, onMessage }) {
 
       <div className="mt-5 flex flex-wrap gap-2.5 text-sm">
         <Link
-          href="/service-advisor/walk-in"
+          href={
+            customer
+              ? `/service-advisor/job-cards/new?plate=${encodeURIComponent(customer.plate)}`
+              : "/service-advisor/job-cards/new"
+          }
           className={`flex h-10.5 items-center rounded-full bg-brand px-5 font-semibold text-black transition-colors hover:bg-yellow-300 active:bg-yellow-500 ${focusRing}`}
         >
           New job card

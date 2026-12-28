@@ -30,7 +30,11 @@ const navItems = [
     href: "/service-advisor/customers",
     icon: "M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9ZM4 21c0-4 3-6 8-6s8 2 8 6",
   },
-  { label: "Job Cards", icon: "M5 2h9l5 5v15H5zM14 2v5h5M9 12h6M9 17h6" },
+  {
+    label: "Job Cards",
+    href: "/service-advisor/job-cards",
+    icon: "M5 2h9l5 5v15H5zM14 2v5h5M9 12h6M9 17h6",
+  },
   { label: "Estimates & Billing", icon: "M5 2h14v20l-3.5-2-3.5 2-3.5-2L5 22zM9 7h6M9 11h6M9 15h6" },
   { label: "Rescue Requests", icon: "M12 3 22 21H2zM12 10v5M12 17v1.5" },
 ];
@@ -39,7 +43,7 @@ export default function AdvisorSidebar() {
   const [menuOpen, setMenuOpen] = useState(false);
 
   return (
-    <aside className="flex flex-col bg-sidebar px-4 py-3 lg:sticky lg:top-0 lg:h-svh lg:overflow-y-auto lg:pt-4 lg:pb-5">
+    <aside className="flex flex-col print:hidden bg-sidebar px-4 py-3 lg:sticky lg:top-0 lg:h-svh lg:overflow-y-auto lg:pt-4 lg:pb-5">
       <div className="flex shrink-0 items-center justify-between lg:-mx-2.5">
         <Image
           src="/logo.svg"
@@ -122,7 +126,10 @@ export default function AdvisorSidebar() {
 }
 
 function NavItem({ label, href, icon }) {
-  const isCurrent = usePathname() === href;
+  const path = usePathname();
+  // A page inside a section, like one job card, highlights its section.
+  const isCurrent =
+    path === href || (href !== "/service-advisor" && path.startsWith(`${href}/`));
   const className = `flex h-11 items-center gap-3 rounded-xl px-3 text-sm lg:h-[clamp(2.125rem,5svh,2.75rem)] ${
     isCurrent ? "bg-brand font-semibold text-black" : "text-zinc-300"
   }`;
