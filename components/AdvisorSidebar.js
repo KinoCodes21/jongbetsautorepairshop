@@ -35,7 +35,11 @@ const navItems = [
     href: "/service-advisor/job-cards",
     icon: "M5 2h9l5 5v15H5zM14 2v5h5M9 12h6M9 17h6",
   },
-  { label: "Estimates & Billing", icon: "M5 2h14v20l-3.5-2-3.5 2-3.5-2L5 22zM9 7h6M9 11h6M9 15h6" },
+  {
+    label: "Estimates & Billing",
+    href: "/service-advisor/billing",
+    icon: "M5 2h14v20l-3.5-2-3.5 2-3.5-2L5 22zM9 7h6M9 11h6M9 15h6",
+  },
   { label: "Rescue Requests", icon: "M12 3 22 21H2zM12 10v5M12 17v1.5" },
 ];
 
