@@ -6,7 +6,7 @@ import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { ThemeToggle } from "@/components/Theme";
 import { logout } from "@/lib/authActions";
-import { rescueRequest } from "@/lib/sampleData";
+import { getNewRescues, useRescues } from "@/lib/rescues";
 
 const focusRing =
   "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand";
@@ -35,12 +35,23 @@ const navItems = [
     href: "/service-advisor/job-cards",
     icon: "M5 2h9l5 5v15H5zM14 2v5h5M9 12h6M9 17h6",
   },
-  { label: "Estimates & Billing", icon: "M5 2h14v20l-3.5-2-3.5 2-3.5-2L5 22zM9 7h6M9 11h6M9 15h6" },
-  { label: "Rescue Requests", icon: "M12 3 22 21H2zM12 10v5M12 17v1.5" },
+  {
+    label: "Estimates & Billing",
+    href: "/service-advisor/billing",
+    icon: "M5 2h14v20l-3.5-2-3.5 2-3.5-2L5 22zM9 7h6M9 11h6M9 15h6",
+  },
+  {
+    label: "Rescue Requests",
+    href: "/service-advisor/rescue",
+    icon: "M12 3 22 21H2zM12 10v5M12 17v1.5",
+  },
 ];
 
 export default function AdvisorSidebar() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const newRescues = getNewRescues(useRescues());
+  // The customer who has waited the longest.
+  const rescueRequest = newRescues[0];
 
   return (
     <aside className="flex flex-col print:hidden bg-sidebar px-4 py-3 lg:sticky lg:top-0 lg:h-svh lg:overflow-y-auto lg:pt-4 lg:pb-5">
@@ -87,21 +98,21 @@ export default function AdvisorSidebar() {
           {rescueRequest ? (
             <>
               <h2 className="text-sm font-semibold">
-                {rescueRequest.count} rescue request{rescueRequest.count === 1 ? "" : "s"}
+                {newRescues.length} rescue request{newRescues.length === 1 ? "" : "s"}
               </h2>
-              <p className="mt-1 text-xs text-red-200/80">
+              <p className="mt-1 text-xs wrap-break-word text-red-200/80">
                 {rescueRequest.customer} · {rescueRequest.problem}
               </p>
-              {/* TODO: open the rescue request. */}
-              <button
-                type="button"
-                className={`mt-2 h-10 w-full cursor-pointer rounded-full bg-brand text-sm font-semibold text-black transition-colors hover:bg-yellow-300 active:bg-yellow-500 ${focusRing}`}
+              <Link
+                href={`/service-advisor/rescue?id=${rescueRequest.id}`}
+                onClick={() => setMenuOpen(false)}
+                className={`mt-2 flex h-10 w-full items-center justify-center rounded-full bg-brand text-sm font-semibold text-black transition-colors hover:bg-yellow-300 active:bg-yellow-500 ${focusRing}`}
               >
                 View request
-              </button>
+              </Link>
             </>
           ) : (
-            <h2 className="text-sm text-zinc-400">No rescue requests</h2>
+            <h2 className="text-sm text-zinc-400">No new rescue requests</h2>
           )}
         </section>
 

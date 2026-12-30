@@ -15,6 +15,7 @@ import {
   plainButton,
   yellowButton,
 } from "@/components/JobCardParts";
+import { bodyTypes } from "@/lib/carBodies";
 import {
   approvalStatuses,
   createJobCard,
@@ -46,7 +47,7 @@ const steps = [
 ];
 
 const requiredFields = [
-  ["customerName", "contactNumber", "vehicleMake", "vehicleModel", "plate"],
+  ["customerName", "contactNumber", "vehicleMake", "vehicleModel", "plate", "bodyType"],
   ["dateCreated", "serviceType", "problem"],
 ];
 
@@ -60,6 +61,7 @@ const knownFields = [
   "plate",
   "color",
   "transmission",
+  "bodyType",
 ];
 
 const jobCardsPath = "/service-advisor/job-cards";
@@ -112,7 +114,8 @@ function Form({ user, title, editing, nextId, knownVehicles, startingVehicle }) 
   const [search, setSearch] = useState("");
   const [loadedVehicle, setLoadedVehicle] = useState(startingVehicle);
   const [job, setJob] = useState(
-    () => editing ?? { ...createEmptyJob(), ...getKnownDetails(startingVehicle) },
+    // Job cards saved before body types existed need the empty one.
+    () => editing ? { bodyType: "", ...editing } : { ...createEmptyJob(), ...getKnownDetails(startingVehicle) },
   );
 
   const isLastStep = step === steps.length - 1;
@@ -268,6 +271,9 @@ function Form({ user, title, editing, nextId, knownVehicles, startingVehicle }) 
               </Field>
               <Field label="Vehicle Model" required>
                 <input required className={`h-11 ${field}`} {...bind("vehicleModel")} />
+              </Field>
+              <Field label="Body Type" required>
+                <Select required options={bodyTypes} emptyOption="Select" {...bind("bodyType")} />
               </Field>
               <Field label="Plate Number" required>
                 <input
@@ -801,6 +807,7 @@ function createEmptyJob() {
     color: "",
     mileage: "",
     transmission: "",
+    bodyType: "",
     problem: "",
     description: "",
     initialInspection: "",
